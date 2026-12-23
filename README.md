@@ -1,57 +1,57 @@
-# STM32 Automatic Streetlight Controller
+# STM32 自动路灯控制器
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[简体中文](README.md) | [English](README.en.md)
 
-> **⚠ Note on the 3D preview image**: some capacitor footprints in the 3D render (`hardware/pcb/Group5_Assignment.png`) are incorrect. Refer to the schematic and [hardware/bom.csv](hardware/bom.csv) for the actual packages before using the PCB files.
+> **⚠ 3D 预览图注意**：3D 渲染图（`hardware/pcb/Group5_Assignment.png`）中部分电容的封装画错了。使用 PCB 文件前请以原理图和 [hardware/bom.csv](hardware/bom.csv) 中的实际封装为准。
 
-An STM32F103C8T6 board that turns three streetlight LED channels on and off from a light sensor, with an OLED menu for thresholds and manual override. Course project for EEE222 (Xiamen University Malaysia), designed, laid out and programmed by [Binyuan Sun](https://github.com/SunBinyuan666).
+一块基于 STM32F103C8T6 的路灯控制板：通过光敏分压检测环境亮度，自动开关三路灯通道，并带 OLED 菜单可调阈值、手动控制。厦门大学马来西亚分校 EEE222 课程作业，由 [孙彬源](https://github.com/SunBinyuan666) 独立完成原理图、PCB 与固件。
 
-![PCB render](hardware/pcb/Group5_Assignment.png)
+![PCB 渲染图](hardware/pcb/Group5_Assignment.png)
 
-## Demo video
+## 演示视频
 
-A side-by-side demo (PCB animation vs. real board), also on [YouTube](https://youtu.be/bjD9WF3NUTg). The raw file is in [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4).
+并排对照演示（PCB 动画 vs 实物板），[YouTube 链接](https://youtu.be/bjD9WF3NUTg)。原始文件在 [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4)。
 
-## Hardware gallery
+## 硬件图库
 
-| Top layer | Bottom layer |
+| 顶层 | 底层 |
 |---|---|
-| ![PCB top](hardware/pcb/top.png) | ![PCB bottom](hardware/pcb/bottom.png) |
+| ![PCB 顶层](hardware/pcb/top.png) | ![PCB 底层](hardware/pcb/bottom.png) |
 
-**Schematic** (1: basic peripherals, 2: MCU expansion port):
+**原理图**（1：基础外设，2：MCU 扩展接口）：
 
-| Basic peripherals | MCU expansion port |
+| 基础外设 | MCU 扩展接口 |
 |---|---|
-| ![Schematic 1](hardware/schematic/schematic-1-basic-peripherals.png) | ![Schematic 2](hardware/schematic/schematic-2-mcu-expansion-port.png) |
+| ![原理图 1](hardware/schematic/schematic-1-basic-peripherals.png) | ![原理图 2](hardware/schematic/schematic-2-mcu-expansion-port.png) |
 
-**STM32CubeMX pin configuration**:
+**STM32CubeMX 引脚配置**：
 
-![Pinout](docs/images/pinout-cubemx.png)
+![引脚图](docs/images/pinout-cubemx.png)
 
-## What it does
+## 功能说明
 
-- **Automatic mode**: the PB1 pin reads a photovoltaic/light-resistor divider through ADC. The reading is low-pass filtered (new sample weight 1/4, sample interval ≥ 50 ms) and converted to a "Darkness" percentage shown on the OLED. Crossing the threshold switches all three lamps on or off, with ±5 percentage points of hysteresis and a 500 ms confirmation time, so a passing cloud or a headlight does not flicker the lamps.
-- **Manual mode**: each lamp channel can be toggled individually from the menu; touching any lamp switch enters manual mode.
-- **OLED UI**: 128×64 SSD1315 on I²C1, three-key navigation, threshold adjustment in 5-point steps (5%–95%), display brightness/invert/sleep settings. The UI runs on [Lumen](https://github.com/Xulijun180/LUMEN), a spring-animated C UI framework (AGPL-3.0).
-- Settings live in RAM only; a reset returns to Auto with the 50% default threshold.
+- **自动模式**：PB1 经 ADC 读取光敏分压。读数经低通滤波（新样本权重 1/4，采样间隔 ≥ 50 ms）后换算成 OLED 上显示的"暗度"百分比。越过阈值即开关三路灯，带 ±5 个百分点迟滞和 500 ms 确认时间，飘云或车灯扫过不会让灯闪烁。
+- **手动模式**：菜单里可单独开关每一路灯；碰任意路灯开关即进入手动模式。
+- **OLED 界面**：128×64 SSD1315，I²C1，三键导航，阈值 5 个百分点步进（5%–95%），屏幕亮度/反显/息屏设置。UI 运行在 [Lumen](https://github.com/Xulijun180/LUMEN)（弹簧动画 C 语言界面框架，AGPL-3.0）上。
+- 设置只存 RAM，复位后回到自动模式和 50% 默认阈值。
 
-## Repository layout
+## 仓库结构
 
 ```
-firmware/            Firmware source (STM32CubeMX project + CMake + Ninja)
-docs/wiring.md       Pin assignments and peripheral wiring
-docs/operation.md    Bring-up, calibration and build instructions
-hardware/schematic/  Schematic exports + netlist
-hardware/bom.csv     Bill of materials (LCSC part numbers)
-hardware/pcb/        PCB renders (top/bottom/3D)
-docs/video/          Demo video
-tools/oled-replay/   Windows replay tool: renders OLED frames from a
-                     JSON scenario by compiling the real UI code for x64
+firmware/            固件源码（STM32CubeMX 工程 + CMake + Ninja）
+docs/wiring.md       引脚分配与外设接线
+docs/operation.md    上板、标定与构建说明
+hardware/schematic/  原理图导出 + 网表
+hardware/bom.csv     物料表（含立创商城料号）
+hardware/pcb/        PCB 渲染图（顶层/底层/3D）
+docs/video/          演示视频
+tools/oled-replay/   Windows 回放工具：把真实 UI 代码编成 x64 DLL，
+                     按 JSON 场景回放按键与 ADC 序列生成屏幕帧
 ```
 
-## Building the firmware
+## 构建固件
 
-Requirements: CMake ≥ 3.22, Ninja, Arm GNU toolchain (`arm-none-eabi-gcc`), STM32CubeMX-generated HAL sources are already vendored in `firmware/Drivers/`.
+依赖：CMake ≥ 3.22、Ninja、Arm GNU 工具链（`arm-none-eabi-gcc`）。STM32Cube HAL 源码已随仓库附带在 `firmware/Drivers/`。
 
 ```sh
 cd firmware
@@ -59,46 +59,46 @@ cmake --preset Release
 cmake --build --preset Release
 ```
 
-Output: `firmware/build/Release/AUTO_STREETLIGHT_CONTROL.hex` (flash at `0x08000000`). Resource usage at V1.5: 40,900 B flash, 5,648 B RAM (linker report).
+产物：`firmware/build/Release/AUTO_STREETLIGHT_CONTROL.hex`（烧录地址 `0x08000000`）。V1.5 资源占用：Flash 40,900 B，RAM 5,648 B（链接器报告）。
 
-## Hardware
+## 硬件构成
 
-| Block | Part |
+| 模块 | 器件 |
 |---|---|
-| MCU | STM32F103C8T6 (LQFP48), HSE 8 MHz crystal |
-| Light sensor | Photocell divider on PB1 (ADC), R16 |
-| Lamps | LED1 = PA11, LED3 = PB9, LED4 (menu "Lamp2") — high side on |
-| OLED | SSD1315 128×64, I²C1 on PB6/PB7, 4.7 kΩ pull-ups |
-| Keys | KEY1/KEY2/KEY3 on GPIO |
-| USB-serial | CH340N on USART1 (PA9/PA10), Type-C |
+| 主控 | STM32F103C8T6（LQFP48），HSE 8 MHz 晶振 |
+| 光敏 | 光敏分压接 PB1（ADC），R16 |
+| 路灯 | LED1 = PA11，LED3 = PB9，LED4（菜单"Lamp2"）——高电平点亮 |
+| OLED | SSD1315 128×64，I²C1 接 PB6/PB7，4.7 kΩ 上拉 |
+| 按键 | KEY1/KEY2/KEY3 接 GPIO |
+| 串口 | CH340N 接 USART1（PA9/PA10），Type-C |
 
-Full pin table: [docs/wiring.md](docs/wiring.md) · Schematic: [hardware/schematic/](hardware/schematic/) · BOM: [hardware/bom.csv](hardware/bom.csv)
+完整引脚表：[docs/wiring.md](docs/wiring.md) · 原理图：[hardware/schematic/](hardware/schematic/) · 物料表：[hardware/bom.csv](hardware/bom.csv)
 
-## Operation summary
+## 操作摘要
 
-1. Switch SW4–SW6 to the 1–2 position, power on; all lamps start off in Auto mode.
-2. On the main page select **Darkness**: cover the sensor and the percentage should rise; shine light on it and it should fall. `ERR` means no valid ADC conversion.
-3. Record stable readings in bright and dark conditions, set **Dark limit** near the midpoint.
-4. Auto mode then turns all lamps on above threshold +5 points and off below threshold −5 points, each state held at least 500 ms.
-5. **Mode** toggles Auto/Manual; each Lamp entry toggles its channel.
+1. SW4–SW6 拨到 1–2 接通，上电；三路灯初始灭，自动模式。
+2. 主页选 **Darkness**：遮住传感器百分比应上升，照亮应下降。`ERR` 表示当前无有效 ADC 转换。
+3. 分别记录明、暗两种条件的稳定读数，把 **Dark limit** 设在两者中点附近。
+4. 自动模式达到阈值 +5 个百分点时全开，降到阈值 −5 个百分点时全关，每个状态至少保持 500 ms。
+5. **Mode** 切换自动/手动；每个 Lamp 项开关对应通道。
 
-Details and calibration notes: [docs/operation.md](docs/operation.md).
+细节与标定说明：[docs/operation.md](docs/operation.md)。
 
-## OLED replay tool
+## OLED 回放工具
 
-`tools/oled-replay/` compiles the actual `app_light.c` + `app_settings.c` + Lumen + u8g2 for Windows x64 into a DLL, then replays key presses and ADC traces into PNG frames and a state CSV — the same code path as the device, without hardware. See [tools/oled-replay/README.md](tools/oled-replay/README.md). Example output frame:
+`tools/oled-replay/` 把真实的 `app_light.c` + `app_settings.c` + Lumen + u8g2 编译成 Windows x64 DLL，再按 JSON 场景回放按键与 ADC 序列，输出 PNG 帧和状态 CSV——与板上同一代码路径，无需硬件。见 [tools/oled-replay/README.md](tools/oled-replay/README.md)。输出帧示例：
 
-![OLED menu preview](docs/images/oled-menu-preview.png)
+![OLED 菜单预览](docs/images/oled-menu-preview.png)
 
-## License
+## 许可
 
-- Firmware (`firmware/`, `tools/oled-replay/`): **AGPL-3.0-or-later** — required because it statically links Lumen. See [LICENSE](LICENSE).
-- Hardware designs and documentation (`hardware/`, `docs/`): **CC BY 4.0**.
-- Bundled third-party code (ST HAL, CMSIS, Lumen, u8g2, fonts) keeps its own license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- 固件（`firmware/`、`tools/oled-replay/`）：**AGPL-3.0-or-later**——因为静态链接了 Lumen，必须如此。见 [LICENSE](LICENSE)。
+- 硬件设计与文档（`hardware/`、`docs/`）：**CC BY 4.0**。
+- 随仓库附带的第三方代码（ST HAL、CMSIS、Lumen、u8g2、字体）保留各自许可，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## Acknowledgements
+## 致谢
 
-- [Lumen UI framework](https://github.com/Xulijun180/LUMEN) by Xulijun180
-- [u8g2](https://github.com/olikraus/u8g2) by olikraus
+- [Lumen UI 框架](https://github.com/Xulijun180/LUMEN)，作者 Xulijun180
+- [u8g2](https://github.com/olikraus/u8g2)，作者 olikraus
 - STMicroelectronics STM32CubeF1 HAL/CMSIS
-- The logo comes from the [xmum-beamer-template](https://github.com/zeyu10/xmum-beamer-template) by my awesome roommate [zeyu10](https://github.com/zeyu10)
+- Logo 来自无敌室友崔神的 [xmum-beamer-template](https://github.com/zeyu10/xmum-beamer-template)，作者 [zeyu10](https://github.com/zeyu10)
