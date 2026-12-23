@@ -10,7 +10,7 @@ An STM32F103C8T6 board that turns three streetlight LED channels on and off from
 
 ## Demo video
 
-A side-by-side demo (PCB animation vs. real board) is in [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4). A YouTube version will be linked here soon.
+A side-by-side demo (PCB animation vs. real board), also on [YouTube](https://youtu.be/bjD9WF3NUTg). The raw file is in [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4).
 
 ## Hardware gallery
 

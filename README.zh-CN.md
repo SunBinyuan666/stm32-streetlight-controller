@@ -10,7 +10,7 @@
 
 ## 演示视频
 
-并排对照演示（PCB 动画 vs 实物板）见 [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4)。YouTube 版本稍后补充链接。
+并排对照演示（PCB 动画 vs 实物板），[YouTube 链接](https://youtu.be/bjD9WF3NUTg)。原始文件在 [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4)。
 
 ## 硬件图库
 
