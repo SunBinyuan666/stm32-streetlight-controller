@@ -1,0 +1,15 @@
+# Build output
+firmware/build/
+tools/oled-replay/obj/
+tools/oled-replay/oled.dll
+
+# IDE / editor
+.vscode/
+.settings/
+.clangd
+.mxproject
+*.jlink
+
+# OS
+Thumbs.db
+.DS_Store
