@@ -4,6 +4,22 @@ An STM32F103C8T6 board that turns three streetlight LED channels on and off from
 
 ![PCB render](hardware/pcb/Group5_Assignment.png)
 
+## Hardware gallery
+
+| Top layer | Bottom layer |
+|---|---|
+| ![PCB top](hardware/pcb/top.png) | ![PCB bottom](hardware/pcb/bottom.png) |
+
+**Schematic** (1: basic peripherals, 2: MCU expansion port):
+
+| Basic peripherals | MCU expansion port |
+|---|---|
+| ![Schematic 1](hardware/schematic/schematic-1-basic-peripherals.png) | ![Schematic 2](hardware/schematic/schematic-2-mcu-expansion-port.png) |
+
+**STM32CubeMX pin configuration**:
+
+![Pinout](docs/images/pinout-cubemx.png)
+
 ## What it does
 
 - **Automatic mode**: the PB1 pin reads a photovoltaic/light-resistor divider through ADC. The reading is low-pass filtered (new sample weight 1/4, sample interval ≥ 50 ms) and converted to a "Darkness" percentage shown on the OLED. Crossing the threshold switches all three lamps on or off, with ±5 percentage points of hysteresis and a 500 ms confirmation time, so a passing cloud or a headlight does not flicker the lamps.
