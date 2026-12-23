@@ -1,8 +1,16 @@
 # STM32 Automatic Streetlight Controller
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+> **⚠ Note on the 3D preview image**: some capacitor footprints in the 3D render (`hardware/pcb/Group5_Assignment.png`) are incorrect. Refer to the schematic and [hardware/bom.csv](hardware/bom.csv) for the actual packages before using the PCB files.
+
 An STM32F103C8T6 board that turns three streetlight LED channels on and off from a light sensor, with an OLED menu for thresholds and manual override. Course project for EEE222 (Xiamen University Malaysia), designed, laid out and programmed by [Binyuan Sun](https://github.com/SunBinyuan666).
 
 ![PCB render](hardware/pcb/Group5_Assignment.png)
+
+## Demo video
+
+A side-by-side demo (PCB animation vs. real board) is in [`docs/video/pcb-demo-side-by-side-en.mp4`](docs/video/pcb-demo-side-by-side-en.mp4). A YouTube version will be linked here soon.
 
 ## Hardware gallery
 
@@ -31,11 +39,12 @@ An STM32F103C8T6 board that turns three streetlight LED channels on and off from
 
 ```
 firmware/            Firmware source (STM32CubeMX project + CMake + Ninja)
-docs/wiring.md       Pin assignments and peripheral wiring (English table)
+docs/wiring.md       Pin assignments and peripheral wiring
 docs/operation.md    Bring-up, calibration and build instructions
 hardware/schematic/  Schematic exports + netlist
 hardware/bom.csv     Bill of materials (LCSC part numbers)
-hardware/pcb/        PCB renders (top/bottom)
+hardware/pcb/        PCB renders (top/bottom/3D)
+docs/video/          Demo video
 tools/oled-replay/   Windows replay tool: renders OLED frames from a
                      JSON scenario by compiling the real UI code for x64
 ```
@@ -92,3 +101,4 @@ Details and calibration notes: [docs/operation.md](docs/operation.md).
 - [Lumen UI framework](https://github.com/Xulijun180/LUMEN) by Xulijun180
 - [u8g2](https://github.com/olikraus/u8g2) by olikraus
 - STMicroelectronics STM32CubeF1 HAL/CMSIS
+- The logo comes from the [xmum-beamer-template](https://github.com/zeyu10/xmum-beamer-template) by my awesome roommate [zeyu10](https://github.com/zeyu10)
